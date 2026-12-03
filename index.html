@@ -1,1 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anosh Barakzay Dealership | Bespoke Luxury & Performance Automobiles</title>
+  <meta name="description" content="Curated exotic, luxury, and high-performance vehicles at Anosh Barakzay Dealership. Explore live inventory, side-by-side comparisons, financing estimates, and private test drives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-emblem">AB</span>
+        <div class="brand-text">
+          <span class="brand-title">ANOSH BARAKZAY</span>
+          <span class="brand-subtitle">MOTOR GROUP</span>
+        </div>
+      </a>
 
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#inventory">Showroom</a>
+        <a href="#financing">Financing</a>
+        <a href="#concierge">Test Drive &amp; Trade-In</a>
+        <a href="#heritage">Why Barakzay</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openGarageBtn" aria-label="Open Saved Garage">
+          <i data-lucide="heart"></i>
+          <span class="nav-btn-label">Saved</span>
+          <span class="badge" id="garageCountBadge">0</span>
+        </button>
+        <a href="#concierge" class="btn btn-gold btn-sm desktop-only">Book Appointment</a>
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-title">ANOSH BARAKZAY</span>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close Menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#inventory" class="mobile-link">Showroom Inventory</a>
+      <a href="#financing" class="mobile-link">Payment Calculator</a>
+      <a href="#concierge" class="mobile-link">Schedule Test Drive</a>
+      <a href="#heritage" class="mobile-link">Dealership Standards</a>
+    </nav>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-outline full-width" id="mobileGarageBtn">
+        <i data-lucide="heart"></i>
+        Saved Garage (<span id="mobileGarageCountBadge">0</span>)
+      </button>
+      <a href="#concierge" class="btn btn-gold full-width mobile-link">Reserve Private Viewing</a>
+    </div>
+  </aside>
+
+  <!-- Saved Garage Wishlist Drawer -->
+  <aside class="garage-drawer" id="garageDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Saved Garage</h3>
+        <p class="muted-text">Your shortlisted vehicles</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeGarageBtn" aria-label="Close Saved Garage">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="garage-body" id="garageItemsContainer"></div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-outline full-width" id="clearGarageBtn">
+        <i data-lucide="trash-2"></i> Clear Saved List
+      </button>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <i data-lucide="sparkles"></i>
+            <span>CURATED EXOTIC &amp; EXECUTIVE COLLECTION</span>
+          </div>
+          <h1>Precision Engineering Meets Bespoke Luxury.</h1>
+          <p class="hero-lead">
+            Welcome to <strong>Anosh Barakzay Dealership</strong>. Every vehicle in our showroom undergoes a 160-point master technician certification, transparent provenance verification, and white-glove nationwide delivery.
+          </p>
+          <div class="hero-cta">
+            <a href="#inventory" class="btn btn-gold">
+              <span>Explore Showroom</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#financing" class="btn btn-outline">
+              <i data-lucide="calculator"></i>
+              <span>Estimate Payments</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value" id="heroTotalVehicles">8</span>
+              <span class="stat-label">Certified Vehicles</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value">160-Pt</span>
+              <span class="stat-label">Master Inspection</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value">4.9%</span>
+              <span class="stat-label">Prime APR Available</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase-card">
+          <div class="showcase-badge">FLAGSHIP SPOTLIGHT</div>
+          <img
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"
+            alt="2025 Porsche 911 GT3 RS"
+            class="showcase-img"
+          />
+          <div class="showcase-info">
+            <div>
+              <span class="showcase-meta">2025 • 518 HP • 3.0s 0–60 mph</span>
+              <h3>Porsche 911 GT3 RS</h3>
+            </div>
+            <div class="showcase-price">$289,500</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Showroom Inventory -->
+    <section class="section" id="inventory">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">LIVE INVENTORY</span>
+            <h2>Curated Showroom</h2>
+          </div>
+          <p class="section-desc">
+            Filter by body style, manufacturer, or budget. Select up to three vehicles to compare specifications side by side.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" role="tablist" aria-label="Vehicle Categories">
+          <button type="button" class="category-tab active" data-category="all">All Vehicles</button>
+          <button type="button" class="category-tab" data-category="Sports & Exotic">Sports &amp; Exotic</button>
+          <button type="button" class="category-tab" data-category="Luxury SUV">Luxury SUV</button>
+          <button type="button" class="category-tab" data-category="Executive Sedan">Executive Sedan</button>
+          <button type="button" class="category-tab" data-category="Electric & Hybrid">Electric &amp; Hybrid</button>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="filter-panel">
+          <div class="filter-group search-group">
+            <label for="searchInput">Keyword Search</label>
+            <div class="input-with-icon">
+              <i data-lucide="search"></i>
+              <input type="text" id="searchInput" placeholder="Search model, year, engine, trim..." />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="makeFilter">Manufacturer</label>
+            <select id="makeFilter">
+              <option value="all">All Manufacturers</option>
+              <option value="Porsche">Porsche</option>
+              <option value="Mercedes-AMG">Mercedes-AMG</option>
+              <option value="Ferrari">Ferrari</option>
+              <option value="BMW">BMW</option>
+              <option value="Audi">Audi</option>
+              <option value="Lamborghini">Lamborghini</option>
+              <option value="Land Rover">Land Rover</option>
+              <option value="Aston Martin">Aston Martin</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <div class="label-row">
+              <label for="priceRange">Max Budget</label>
+              <span class="gold-text" id="priceRangeValue">$350,000</span>
+            </div>
+            <input type="range" id="priceRange" min="90000" max="350000" step="5000" value="350000" />
+          </div>
+
+          <div class="filter-group">
+            <label for="sortSelect">Sort By</label>
+            <select id="sortSelect">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="year-desc">Newest Model Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <span id="resultsCount">Showing 8 vehicles</span>
+          <button type="button" class="text-btn" id="resetFiltersBtn">
+            <i data-lucide="sliders-horizontal"></i> Reset Filters
+          </button>
+        </div>
+
+        <!-- Vehicle Cards Grid -->
+        <div class="inventory-grid" id="inventoryGrid"></div>
+
+        <!-- Empty Filter State -->
+        <div class="empty-state hidden" id="emptyState">
+          <i data-lucide="car"></i>
+          <h3>No Matching Vehicles Found</h3>
+          <p>Try widening your maximum price slider or clearing your active keyword filters.</p>
+          <button type="button" class="btn btn-gold" id="emptyResetBtn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dealership Pillars -->
+    <section class="section section-alt" id="heritage">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon"><i data-lucide="shield-check"></i></div>
+            <h3>160-Point Master Certification</h3>
+            <p>Every mechanical, electronic, and paint-depth metric is verified and documented prior to showroom presentation.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><i data-lucide="award"></i></div>
+            <h3>Transparent Provenance</h3>
+            <p>Full service history dossiers, clean title guarantees, and comprehensive factory or extended warranty coverage.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon"><i data-lucide="car"></i></div>
+            <h3>Enclosed Nationwide Delivery</h3>
+            <p>Climate-controlled enclosed transport directly from the Anosh Barakzay showroom to your private residence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Financing Calculator -->
+    <section class="section" id="financing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">TAILORED FINANCE</span>
+            <h2>Monthly Payment Estimator</h2>
+          </div>
+          <p class="section-desc">
+            Select any showroom vehicle or enter a custom price to model down payments, trade-in equity, and term lengths in real time.
+          </p>
+        </div>
+
+        <div class="finance-grid">
+          <div class="finance-controls card-surface">
+            <div class="form-group">
+              <label for="calcVehicleSelect">Select Showroom Vehicle</label>
+              <select id="calcVehicleSelect"></select>
+            </div>
+
+            <div class="two-col">
+              <div class="form-group">
+                <label for="calcPriceInput">Vehicle Price ($)</label>
+                <input type="number" id="calcPriceInput" min="10000" max="2000000" step="500" value="289500" />
+              </div>
+              <div class="form-group">
+                <label for="calcTradeInput">Trade-In Value ($)</label>
+                <input type="number" id="calcTradeInput" min="0" max="1000000" step="500" value="0" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="calcDownInput">Down Payment ($)</label>
+                <span class="muted-text" id="downPercentLabel">20% down</span>
+              </div>
+              <input type="number" id="calcDownInput" min="0" max="1500000" step="500" value="57900" />
+              <input type="range" id="calcDownRange" min="0" max="289500" step="500" value="57900" />
+            </div>
+
+            <div class="two-col">
+              <div class="form-group">
+                <label for="calcTermSelect">Loan Term</label>
+                <select id="calcTermSelect">
+                  <option value="36">36 Months (3 Years)</option>
+                  <option value="48">48 Months (4 Years)</option>
+                  <option value="60" selected>60 Months (5 Years)</option>
+                  <option value="72">72 Months (6 Years)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="calcAprInput">Estimated APR (%)</label>
+                </div>
+                <input type="number" id="calcAprInput" min="0" max="25" step="0.1" value="4.9" />
+                <input type="range" id="calcAprRange" min="0" max="15" step="0.1" value="4.9" />
+              </div>
+            </div>
+          </div>
+
+          <div class="finance-summary card-surface">
+            <span class="section-kicker">ESTIMATED MONTHLY INVESTMENT</span>
+            <div class="monthly-figure" id="monthlyPaymentDisplay">$4,361<span>/mo</span></div>
+            <p class="muted-text">Includes principal and interest. Excludes local taxes, title, and registration.</p>
+
+            <div class="breakdown-bar" aria-hidden="true">
+              <div class="bar-principal" id="principalBarFill" style="width: 88%"></div>
+              <div class="bar-interest" id="interestBarFill" style="width: 12%"></div>
+            </div>
+            <div class="breakdown-legend">
+              <span><i class="dot dot-gold"></i> Principal</span>
+              <span><i class="dot dot-slate"></i> Total Interest</span>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Financed Principal</span>
+                <strong id="loanPrincipalDisplay">$231,600</strong>
+              </div>
+              <div class="summary-row">
+                <span>Total Estimated Interest</span>
+                <strong id="totalInterestDisplay">$30,060</strong>
+              </div>
+              <div class="summary-row total-row">
+                <span>Total Loan Cost</span>
+                <strong id="totalCostDisplay">$261,660</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-gold full-width" id="applyFinanceBtn">
+              <span>Lock In Pre-Approval Inquiry</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbed Booking, Trade-In & Concierge Section -->
+    <section class="section section-alt" id="concierge">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">PRIVATE CONCIERGE</span>
+            <h2>Schedule &amp; Appraisals</h2>
+          </div>
+          <p class="section-desc">
+            Arrange an exclusive showroom viewing, request a guaranteed trade-in valuation, or speak directly with Anosh Barakzay's advisory team.
+          </p>
+        </div>
+
+        <div class="concierge-grid">
+          <div class="card-surface booking-box">
+            <div class="booking-tabs" role="tablist">
+              <button type="button" class="booking-tab active" data-tab="test-drive">
+                <i data-lucide="calendar"></i> Schedule Test Drive
+              </button>
+              <button type="button" class="booking-tab" data-tab="trade-in">
+                <i data-lucide="car"></i> Value Trade-In
+              </button>
+              <button type="button" class="booking-tab" data-tab="inquiry">
+                <i data-lucide="mail"></i> Direct Inquiry
+              </button>
+            </div>
+
+            <!-- Tab 1: Test Drive -->
+            <form class="booking-panel active" id="testDriveForm" data-panel="test-drive">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="tdName">Full Name *</label>
+                  <input type="text" id="tdName" required placeholder="Alex Mercer" />
+                </div>
+                <div class="form-group">
+                  <label for="tdPhone">Phone Number *</label>
+                  <input type="tel" id="tdPhone" required placeholder="+1 (555) 234-5678" />
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="tdEmail">Email Address *</label>
+                  <input type="email" id="tdEmail" required placeholder="alex@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="tdDate">Preferred Date *</label>
+                  <input type="date" id="tdDate" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="tdVehicleSelect">Select Vehicle *</label>
+                <select id="tdVehicleSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="tdNotes">Special Requests</label>
+                <textarea id="tdNotes" rows="3" placeholder="Preferred appointment time, financing questions, or delivery location..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold full-width">Confirm Test Drive Request</button>
+            </form>
+
+            <!-- Tab 2: Trade-In -->
+            <form class="booking-panel" id="tradeInForm" data-panel="trade-in">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="tiVehicle">Current Vehicle (Year, Make, Model) *</label>
+                  <input type="text" id="tiVehicle" required placeholder="2022 BMW M3 Competition" />
+                </div>
+                <div class="form-group">
+                  <label for="tiMileage">Current Mileage *</label>
+                  <input type="number" id="tiMileage" required placeholder="14500" />
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="tiVin">VIN (Optional)</label>
+                  <input type="text" id="tiVin" placeholder="WBS33AY0X..." />
+                </div>
+                <div class="form-group">
+                  <label for="tiCondition">Overall Condition *</label>
+                  <select id="tiCondition">
+                    <option value="Concours / Like New">Concours / Like New</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                  </select>
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="tiName">Your Name *</label>
+                  <input type="text" id="tiName" required placeholder="Jordan Taylor" />
+                </div>
+                <div class="form-group">
+                  <label for="tiEmail">Email Address *</label>
+                  <input type="email" id="tiEmail" required placeholder="jordan@example.com" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold full-width">Request 24-Hour Appraisal Offer</button>
+            </form>
+
+            <!-- Tab 3: General Inquiry -->
+            <form class="booking-panel" id="inquiryForm" data-panel="inquiry">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="inqName">Your Name *</label>
+                  <input type="text" id="inqName" required placeholder="Samira Rahimi" />
+                </div>
+                <div class="form-group">
+                  <label for="inqEmail">Email Address *</label>
+                  <input type="email" id="inqEmail" required placeholder="samira@example.com" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inqSubject">Topic</label>
+                <select id="inqSubject">
+                  <option value="Vehicle Sourcing">Bespoke Vehicle Sourcing</option>
+                  <option value="Financing Pre-Approval">Financing &amp; Leasing Pre-Approval</option>
+                  <option value="Enclosed Delivery">Nationwide Enclosed Transport</option>
+                  <option value="General Question">General Dealership Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inqMessage">Message *</label>
+                <textarea id="inqMessage" rows="4" required placeholder="How can the Anosh Barakzay team assist you?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold full-width">Send Message to Concierge</button>
+            </form>
+          </div>
+
+          <aside class="card-surface contact-card">
+            <h3>Anosh Barakzay Flagship Showroom</h3>
+            <p class="muted-text">Private viewings available seven days a week by appointment.</p>
+
+            <ul class="contact-list">
+              <li>
+                <i data-lucide="map-pin"></i>
+                <div>
+                  <strong>Showroom Address</strong>
+                  <span>450 Luxury Motor Mile, Suite 100</span>
+                </div>
+              </li>
+              <li>
+                <i data-lucide="phone"></i>
+                <div>
+                  <strong>Direct Sales &amp; Concierge</strong>
+                  <span>+1 (800) 555-0199</span>
+                </div>
+              </li>
+              <li>
+                <i data-lucide="mail"></i>
+                <div>
+                  <strong>Client Advisory</strong>
+                  <span>concierge@anoshbarakzaymotors.com</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="hours-box">
+              <h4>Showroom Hours</h4>
+              <div class="hours-row"><span>Monday – Friday</span><span>9:00 AM – 7:00 PM</span></div>
+              <div class="hours-row"><span>Saturday</span><span>10:00 AM – 6:00 PM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>Private Appointment Only</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-emblem">AB</span>
+        <div class="brand-text">
+          <span class="brand-title">ANOSH BARAKZAY</span>
+          <span class="brand-subtitle">MOTOR GROUP</span>
+        </div>
+      </div>
+      <p class="muted-text">&copy; <span id="currentYear"></span> Anosh Barakzay Dealership. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Comparison Bar -->
+  <div class="compare-bar hidden" id="compareBar">
+    <div class="container compare-bar-inner">
+      <div class="compare-info">
+        <span class="gold-text"><i data-lucide="scale"></i> Compare (<span id="compareCount">0</span>/3)</span>
+        <div class="compare-slots" id="compareSlots"></div>
+      </div>
+      <div class="compare-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="clearCompareBtn">Clear</button>
+        <button type="button" class="btn btn-gold btn-sm" id="openCompareModalBtn">Compare Specs</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle Specification Modal -->
+  <div class="modal-backdrop hidden" id="specModal" role="dialog" aria-modal="true" aria-label="Vehicle Specifications">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="closeSpecModalBtn" aria-label="Close Modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div id="specModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal-backdrop hidden" id="compareModal" role="dialog" aria-modal="true" aria-label="Compare Vehicles">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header-bar">
+        <h3>Side-by-Side Specification Comparison</h3>
+        <button type="button" class="icon-btn" id="closeCompareModalBtn" aria-label="Close Comparison">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="compare-table-wrapper" id="compareTableWrapper"></div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast hidden" id="formToast" role="status" aria-live="polite"></div>
+</body>
+</html>
